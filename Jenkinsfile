@@ -1,6 +1,11 @@
 pipeline {
     agent any
 
+    triggers {
+        // Run every 30 minutes (H spreads the start minute to avoid load spikes)
+        cron('H/30 * * * *')
+    }
+
     environment {
         // You can set environment variables here
         MAVEN_OPTS = "-Dmaven.test.failure.ignore=true"
